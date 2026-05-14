@@ -62,6 +62,8 @@ R_alpha_star = R_base(alpha_star)
 
 transfer_term = 2 * T - 2 * S + A + V - u1 - u2
 
+
+
 RC_tilde = (
     R_base(alpha_tilde)
     + (
@@ -130,6 +132,12 @@ def Rmid(beta):
 def Rhigh(beta):
     return 2 * B(beta) + S - (V - A) / 2
 
+mixed_migration = m * Fdist(alpha_tilde)
+
+integrated_migration = m
+
+autarkic_migration = 0
+
 fig, ax = plt.subplots(figsize=(9, 5))
 
 ax.plot(beta, Rlow(beta), label="Integrated")
@@ -159,3 +167,15 @@ st.write(f"Connected Integrated Economy: RC(alpha_star) = {RC_star:.3f}")
 st.write(f"Isolated Economy: R(alpha_star) = {R_alpha_star:.3f}")
 
 st.write(f"2T-2S+A+V-u1-u2 = {transfer_term:.3f}")
+
+st.write(
+    f"Mixed Economy Migration: {mixed_migration:.3f}"
+)
+
+st.write(
+    f"Integrated Economy Migration: {integrated_migration:.3f}"
+)
+
+st.write(
+    f"Autarkic Migration: {autarkic_migration:.3f}"
+)
